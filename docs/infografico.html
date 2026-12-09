@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Infográfico do Sistema TCOE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf0f4;
+        --bg2: #e2e8f0;
+        --panel: #ffffff;
+        --panel2: #f4f6f9;
+        --ink: #17202b;
+        --ink2: #4b5a6a;
+        --line: #c3cedb;
+        --line-soft: #d8dfe9;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --c-sense: #0369a1;
+        --c-sense-bg: #e0f2fe;
+        --c-key: #b45309;
+        --c-key-bg: #fef3c7;
+        --c-cortex: #0f766e;
+        --c-cortex-bg: #ccfbf1;
+        --c-limbic: #be185d;
+        --c-limbic-bg: #fce7f3;
+        --c-brain: #4338ca;
+        --c-brain-bg: #e0e7ff;
+        --c-palace: #15803d;
+        --c-palace-bg: #dcfce7;
+        --ok: #15803d;
+        --ok-bg: #dcfce7;
+        --bad: #b91c1c;
+        --bad-bg: #fee2e2;
+        --warn: #b45309;
+        --warn-bg: #fef3c7;
+        --accent: #4338ca;
+        --shadow: 0 1px 2px rgba(23,32,43,.06), 0 8px 24px -12px rgba(23,32,43,.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f16;
+          --bg2: #0e141f;
+          --panel: #131a26;
+          --panel2: #0f1622;
+          --ink: #e6ecf3;
+          --ink2: #9fb0c3;
+          --line: #2b3a4f;
+          --line-soft: #223048;
+          --c-sense: #7dd3fc;   --c-sense-bg: #0c2f47;
+          --c-key: #fbbf24;     --c-key-bg: #3d2c07;
+          --c-cortex: #5eead4;  --c-cortex-bg: #063f3a;
+          --c-limbic: #f9a8d4;  --c-limbic-bg: #471430;
+          --c-brain: #a5b4fc;   --c-brain-bg: #232257;
+          --c-palace: #86efac;  --c-palace-bg: #0d3a1e;
+          --ok: #86efac; --ok-bg: #0d3a1e;
+          --bad: #fca5a5; --bad-bg: #450f0f;
+          --warn: #fbbf24; --warn-bg: #3d2c07;
+          --accent: #a5b4fc;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+      h1, h2, h3 { line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      .mono { font-family: var(--mono); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 18px 0 8px; }
+      .hero .over {
+        font-family: var(--mono); font-size: .78rem; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--ink2);
+      }
+      .hero h1 { font-size: clamp(1.9rem, 5.4vw, 3.1rem); font-weight: 700; letter-spacing: -.01em; margin-top: 6px; }
+      .hero h1 .thin { font-weight: 400; color: var(--ink2); }
+      .hero .sub { margin-top: 10px; font-size: clamp(1rem, 2.4vw, 1.13rem); color: var(--ink2); max-width: 46rem; }
+      .hero .sub strong { color: var(--ink); }
+      .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+      .stat {
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px;
+        padding: 12px 14px; box-shadow: var(--shadow);
+      }
+      .stat .v { font-family: var(--mono); font-size: 1.45rem; font-weight: 600; }
+      .stat .k { font-size: .8rem; color: var(--ink2); margin-top: 2px; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 34px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head .num {
+        font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--panel);
+        background: var(--accent); border-radius: 6px; padding: 3px 8px;
+      }
+      @media (prefers-color-scheme: dark) { .sec-head .num { color: #0b0f16; } }
+      .sec-head h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 700; }
+      .sec-lede { color: var(--ink2); max-width: 52rem; margin-bottom: 14px; }
+      .panel {
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow);
+      }
+
+      /* ---------- Tags ---------- */
+      .tag {
+        display: inline-block; font-family: var(--mono); font-size: .68rem; font-weight: 600;
+        letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px;
+        white-space: nowrap;
+      }
+      .tag-ok { background: var(--ok-bg); color: var(--ok); }
+      .tag-dry { background: var(--c-key-bg); color: var(--c-key); }
+      .tag-plan { background: var(--panel2); color: var(--ink2); border: 1px dashed var(--line); }
+      .tag-open { background: var(--bad-bg); color: var(--bad); }
+
+      /* ---------- Foundations ---------- */
+      .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+      .pillar { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+      .pillar h3 { font-size: 1.02rem; margin-bottom: 6px; }
+      .pillar p { font-size: .92rem; color: var(--ink2); }
+      .pillar .glyph { font-family: var(--mono); font-size: 1.3rem; color: var(--accent); display: block; margin-bottom: 8px; }
+      .hier {
+        margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        font-family: var(--mono); font-size: .85rem;
+      }
+      .hier .lvl { background: var(--panel2); border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 12px; }
+      .hier .arr { color: var(--ink2); }
+      .insp { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+      .insp div { font-size: .9rem; color: var(--ink2); border-top: 2px solid var(--line-soft); padding-top: 8px; }
+      .insp strong { color: var(--ink); display: block; font-size: .92rem; }
+
+      /* ---------- Architecture diagram ---------- */
+      .flow { display: flex; flex-direction: column; align-items: stretch; }
+      .layer {
+        border: 1.5px solid; border-radius: 14px; padding: 14px 16px; background: var(--panel);
+      }
+      .layer .l-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .layer .l-head h3 { font-size: 1.05rem; }
+      .layer .l-head .role { font-family: var(--mono); font-size: .75rem; color: var(--ink2); }
+      .layer p.desc { font-size: .92rem; color: var(--ink2); margin-top: 6px; max-width: 54rem; }
+      .layer-sense { border-color: var(--c-sense); }
+      .layer-key { border-color: var(--c-key); }
+      .layer-cortex { border-color: var(--c-cortex); }
+      .layer-limbic { border-color: var(--c-limbic); }
+      .layer-brain { border-color: var(--c-brain); }
+      .layer-palace { border-color: var(--c-palace); }
+      .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+      .dot-sense { background: var(--c-sense); } .dot-key { background: var(--c-key); }
+      .dot-cortex { background: var(--c-cortex); } .dot-limbic { background: var(--c-limbic); }
+      .dot-brain { background: var(--c-brain); } .dot-palace { background: var(--c-palace); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .chip {
+        font-family: var(--mono); font-size: .82rem; border-radius: 9px; padding: 7px 11px;
+        border: 1px solid var(--line-soft); background: var(--panel2);
+      }
+      .chip b { font-weight: 600; }
+      .chip small { display: block; font-size: .7rem; color: var(--ink2); }
+      .chip-sense { background: var(--c-sense-bg); }
+      .chip-cortex { background: var(--c-cortex-bg); }
+      .chip-brain { background: var(--c-brain-bg); }
+      .connector { display: flex; justify-content: center; padding: 2px 0; }
+      .connector svg { display: block; }
+      .conn-note {
+        text-align: center; font-family: var(--mono); font-size: .74rem; color: var(--ink2);
+        padding: 0 8px 2px;
+      }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+      .mini-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: .9rem; color: var(--ink2); }
+      .mini-list li { padding: 3px 0 3px 16px; position: relative; }
+      .mini-list li::before { content: "▸"; position: absolute; left: 0; color: var(--ink2); }
+      .mini-list .mono { color: var(--ink); font-size: .85rem; }
+
+      /* ---------- DecaNet ---------- */
+      .fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      @media (max-width: 720px) { .fields { grid-template-columns: repeat(2, 1fr); } }
+      .field-btn {
+        font-family: var(--sans); text-align: left; cursor: pointer;
+        background: var(--panel2); border: 1.5px solid var(--line-soft); border-radius: 11px;
+        padding: 10px 12px; color: var(--ink); min-height: 44px;
+      }
+      .field-btn .n { font-family: var(--mono); font-size: .72rem; color: var(--ink2); display: block; }
+      .field-btn .t { font-weight: 600; font-size: .92rem; }
+      .field-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--c-brain-bg); }
+      .field-btn.synth { border-style: dashed; }
+      .reg-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      @media (max-width: 720px) { .reg-fields { grid-template-columns: repeat(2, 1fr); } }
+      .field-detail {
+        margin-top: 12px; border: 1px solid var(--line-soft); border-radius: 11px;
+        background: var(--panel2); padding: 14px 16px;
+      }
+      .field-detail h3 { font-size: 1rem; margin-bottom: 4px; }
+      .field-detail p { font-size: .93rem; color: var(--ink2); }
+      .field-detail .op { font-family: var(--mono); font-size: .82rem; color: var(--ink); display: block; margin-top: 8px; word-break: break-word; }
+
+      /* ---------- Interactive tools ---------- */
+      .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 820px) { .tool-grid { grid-template-columns: 1fr; } }
+      .tool h3 { font-size: 1.02rem; margin-bottom: 4px; }
+      .tool .sub { font-size: .9rem; color: var(--ink2); margin-bottom: 12px; }
+      .ctl { margin: 12px 0; }
+      .ctl label { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 500; margin-bottom: 4px; }
+      .ctl label output { font-family: var(--mono); font-weight: 600; }
+      input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--accent); }
+      .verdict {
+        border-radius: 11px; padding: 12px 14px; font-size: .93rem; margin-top: 10px;
+        background: var(--panel2); border: 1px solid var(--line-soft);
+      }
+      .verdict .big { font-family: var(--mono); font-size: 1.3rem; font-weight: 600; display: block; }
+      .verdict.ok { background: var(--ok-bg); border-color: var(--ok); }
+      .verdict.bad { background: var(--bad-bg); border-color: var(--bad); }
+      .verdict.warn { background: var(--warn-bg); border-color: var(--warn); }
+      .seq { font-family: var(--mono); font-size: .78rem; color: var(--ink2); margin-top: 8px; word-break: break-word; }
+      .bar-track { height: 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line-soft); position: relative; margin-top: 10px; overflow: visible; }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--c-cortex); width: 0%; transition: width .25s ease; }
+      .bar-thresh { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bad); }
+      .bar-thresh::after {
+        content: "limiar 0,578"; position: absolute; top: -1.15rem; right: -6px;
+        font-family: var(--mono); font-size: .66rem; color: var(--bad); white-space: nowrap;
+      }
+      .eq {
+        font-family: var(--mono); font-size: .92rem; background: var(--panel2);
+        border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 14px;
+        overflow-x: auto; white-space: nowrap; max-width: 100%;
+      }
+      .tool-grid > *, .split > *, .pillars > *, .open-grid > *, .stat-row > * { min-width: 0; }
+      .num, .chip, .seq, .field-detail .op { overflow-wrap: anywhere; }
+      .panel, .layer, .result, .open-item, .pillar { min-width: 0; }
+      .consts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .consts .chip { font-size: .78rem; }
+
+      /* ---------- Field 10 final (v8) ---------- */
+      .rtable { border: 1px solid var(--line-soft); border-radius: 11px; overflow: hidden; margin-top: 10px; }
+      .rrow { display: grid; gap: 6px 12px; padding: 10px 12px; background: var(--panel); border-top: 1px solid var(--line-soft); font-size: .9rem; align-items: baseline; }
+      .rrow:first-child { border-top: none; }
+      .rrow.head { background: var(--panel2); font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); }
+      .rrow .mono { font-size: .88rem; }
+      .cols-modes { grid-template-columns: .55fr 1.6fr .8fr .8fr; }
+      .cols-noise { grid-template-columns: repeat(4, 1fr); }
+      .cols-paper { grid-template-columns: .45fr 1fr; }
+      @media (max-width: 720px) {
+        .cols-modes { grid-template-columns: 1fr 1fr; }
+        .rrow.head.cols-modes, .rrow.head.cols-paper { display: none; }
+        .cols-paper { grid-template-columns: 1fr; }
+      }
+      .quote { border: 1px solid var(--line-soft); background: var(--panel2); border-radius: 11px; padding: 14px 16px; margin-top: 10px; }
+      .quote p { font-size: .93rem; color: var(--ink2); font-style: italic; }
+      .trade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+      @media (max-width: 720px) { .trade { grid-template-columns: 1fr; } }
+      .trade .tbox { border: 1px solid var(--line-soft); border-radius: 11px; padding: 12px 14px; background: var(--panel2); font-size: .9rem; color: var(--ink2); }
+      .trade .tbox strong { color: var(--ink); display: block; margin-bottom: 4px; }
+      .stack { display: flex; flex-direction: column; gap: 12px; }
+      .stack .panel h3 { font-size: 1.02rem; margin-bottom: 4px; }
+      .stack .panel > p { font-size: .92rem; color: var(--ink2); max-width: 56rem; }
+
+      /* ---------- Results ---------- */
+      .results { display: flex; flex-direction: column; gap: 12px; }
+      .result {
+        background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px;
+        padding: 16px; box-shadow: var(--shadow);
+      }
+      .result .r-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .result .r-head h3 { font-size: 1rem; }
+      .result p { font-size: .92rem; color: var(--ink2); margin-top: 6px; max-width: 56rem; }
+      .nums { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .num {
+        font-family: var(--mono); font-size: .8rem; background: var(--panel2);
+        border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 10px;
+      }
+      .num b { font-weight: 600; }
+      .num.good { border-color: var(--ok); }
+      .num.badn { border-color: var(--bad); }
+
+      /* ---------- Open items ---------- */
+      .open-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+      .open-item { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+      .open-item h3 { font-size: .98rem; margin: 8px 0 6px; }
+      .open-item p { font-size: .9rem; color: var(--ink2); }
+      footer { margin-top: 36px; border-top: 1px solid var(--line-soft); padding-top: 14px; font-size: .85rem; color: var(--ink2); }
+      footer .mono { font-size: .78rem; }
+      @media (max-width: 560px) {
+        .eq { white-space: normal; overflow-wrap: anywhere; font-size: .84rem; line-height: 1.7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <p class="over">Teoria da Correlação Ontológica Evolutiva · TCOE</p>
+        <h1>O sistema todo, <span class="thin">num mapa só</span></h1>
+        <p class="sub">
+          Um chip neuromórfico local e de baixo consumo — na inspiração do Terminator contra a Skynet:
+          em vez de um modelo central gigante, um sistema compacto que aprende como um animal,
+          por <strong>lógica simbólica</strong>, <strong>hipervetores binários de 1024 bits</strong> e
+          <strong>dialética de dez campos</strong>. Abaixo: a teoria, a arquitetura em compartimentos,
+          o fluxo de decisão e a linha de resultados medidos.
+        </p>
+        <div class="stat-row">
+          <div class="stat"><span class="v">1024</span><p class="k">dimensões por vetor (bits 0/1)</p></div>
+          <div class="stat"><span class="v">0,578</span><p class="k">limiar de decisão (5σ acima do acaso)</p></div>
+          <div class="stat"><span class="v">10</span><p class="k">campos dialéticos da DecaNet</p></div>
+          <div class="stat"><span class="v">160u</span><p class="k">energia total do fluxo principal (8 ciclos)</p></div>
+          <div class="stat"><span class="v">A · B · C</span><p class="k">três modos do campo 10 caracterizados — investigação fechada na v8</p></div>
+          <div class="stat"><span class="v">E1–E5 · B1–B6 · VETO 4/4</span><p class="k">emergência, benchmark e negação — todos passam</p></div>
+        </div>
+      </header>
+
+      <!-- ================= 1. FUNDAÇÃO ================= -->
+      <section aria-labelledby="s1">
+        <div class="sec-head"><span class="num">01</span><h2 id="s1">A fundação: a teoria TCOE</h2></div>
+        <p class="sec-lede">O chip é um produto derivado da teoria. Três pilares sustentam tudo o que vem depois — e a emergência é o objetivo declarado: um sistema que não é força bruta, mas que ganha camadas conforme recebe o mundo.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="glyph">⊕ / ⊖</span>
+            <h3>Realismo paraconsistente</h3>
+            <p>Contradições não são erros a descartar: são <strong>fontes de emergência</strong>. No chip, aliado + arma ao mesmo tempo não trava o sistema — dispara a síntese e vira aprendizado.</p>
+          </div>
+          <div class="pillar">
+            <span class="glyph">q</span>
+            <h3>Estatística não-extensiva de Tsallis</h3>
+            <p>Sistemas complexos não somam de forma simples. A estatística de Tsallis entra como <strong>rastreador da emergência</strong> à medida que a complexidade cresce — interações de longo alcance, não aditividade.</p>
+          </div>
+          <div class="pillar">
+            <span class="glyph">▲</span>
+            <h3>Hierarquia evolutiva da inteligência</h3>
+            <p>Três níveis que se constroem um sobre o outro — e que reaparecem na arquitetura do chip: sensores, estrutura, decisão.</p>
+            <div class="hier">
+              <span class="lvl">elementar</span><span class="arr">→</span>
+              <span class="lvl">estrutural</span><span class="arr">→</span>
+              <span class="lvl">consciente</span>
+            </div>
+          </div>
+        </div>
+        <div class="insp">
+          <div><strong>Susanne Langer — o símbolo</strong>Um símbolo é uma matriz de intelecções: a silhueta de um gato carrega a “gaticidade” inteira; a mente desempacota o mundo a partir de poucos traços invariantes.</div>
+          <div><strong>Mário Ferreira dos Santos — a decadialética</strong>Dez passos como base lógica, análogos ao sistema decimal: escalam com o que é analisado. Fatos conhecidos pedem poucos passos; desconhecidos, mais.</div>
+          <div><strong>Ribozima QT45 (Gianni et al., Science 2026)</strong>Um motivo pequeno com atividade emergente complexa — e cópia lenta (72 dias) como controle de maturação: precisão sem explosão sistêmica.</div>
+        </div>
+      </section>
+
+      <!-- ================= 2. ARQUITETURA ================= -->
+      <section aria-labelledby="s2">
+        <div class="sec-head"><span class="num">02</span><h2 id="s2">A arquitetura em compartimentos</h2></div>
+        <p class="sec-lede">A base (o “cerebelo”) é fechada e não se mexe. Cada sentido é um compartimento à parte, com espaço próprio de 1024 bits, ligado ao córtex por uma <strong>chave XOR</strong> guardada fora da base. É assim que o sistema sai do circuito fechado para inputs externos sem tocar no núcleo.</p>
+
+        <div class="flow">
+          <!-- Sentidos -->
+          <div class="layer layer-sense">
+            <div class="l-head">
+              <span class="dot dot-sense"></span><h3>Compartimentos sensoriais</h3>
+              <span class="role">entrada · um espaço de 1024 bits por sentido</span>
+              <span class="tag tag-dry">visão, áudio e térmico testados a seco</span>
+              <span class="tag tag-plan">tato projetado</span>
+            </div>
+            <p class="desc">Cada sentido tem raízes e vetores próprios, independentes dos outros. O sentido entrega a <strong>silhueta</strong> — os pontos invariantes — não o sinal bruto completo.</p>
+            <div class="chips">
+              <span class="chip chip-sense"><b>Visão</b><small>raízes visuais próprias</small></span>
+              <span class="chip chip-sense"><b>Audição</b><small>miado, rugido, ronrono, tiro…</small></span>
+              <span class="chip"><b>Tato</b><small>setor previsto</small></span>
+              <span class="chip chip-sense"><b>Sensor térmico</b><small>gradiente 25–80°C testado a seco</small></span>
+              <span class="chip"><b>Linguagem</b><small>encoder já embutido na base</small></span>
+            </div>
+          </div>
+
+          <div class="connector" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2 V22 M4 16 L11 24 L18 16" fill="none" stroke="var(--c-key)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="conn-note">rotação por XOR — preserva a distância de Hamming, como girar o mapa sem deformá-lo</p>
+
+          <!-- Chave -->
+          <div class="layer layer-key">
+            <div class="l-head">
+              <span class="dot dot-key"></span><h3>As chaves — Plato's Key</h3>
+              <span class="role">ligação · fora da base</span>
+              <span class="tag tag-dry">teste seco aprovado</span>
+            </div>
+            <p class="desc">Uma única chave por sentido: <span class="mono">chave = âncora_do_sentido ⊕ âncora_do_córtex</span>, aprendida de <strong>um só par âncora</strong> (ouvir o miado vendo o gato). Sem dicionário som↔imagem: o vetor do sentido, girado pela chave, cai direto no espaço do córtex.</p>
+            <p class="desc"><strong>Condição descoberta no teste:</strong> a chave alinha o mapa inteiro <em>somente</em> se todos os compartimentos compartilharem os mesmos <strong>offsets geométricos</strong>. Com raízes independentes, ela funciona dentro de uma família (gato), mas a contradição entre sentidos some. Redefinir as raízes com offsets compartilhados é o próximo passo — muda como as raízes nascem, não a DecaNet nem o SIDIS.</p>
+          </div>
+
+          <div class="connector" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2 V22 M4 16 L11 24 L18 16" fill="none" stroke="var(--c-cortex)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <!-- Córtex -->
+          <div class="layer layer-cortex">
+            <div class="l-head">
+              <span class="dot dot-cortex"></span><h3>Córtex unificado — BASE_CORE</h3>
+              <span class="role">espaço comum · onde os sentidos se encontram</span>
+              <span class="tag tag-ok">na base atual</span>
+            </div>
+            <p class="desc">Todos os vetores girados caem aqui e são comparados por <strong>ressonância</strong> (fração de bits iguais) contra os conceitos-raiz. É também onde a imagem mental se forma: a geometria espelhada dos sentidos entrega a silhueta, e a síntese do campo 10 reconstrói o resto a partir da origem e do atrator.</p>
+            <div class="chips">
+              <span class="chip chip-cortex"><b>CATTINESS</b><small>raiz CAT</small></span>
+              <span class="chip chip-cortex"><b>ALLY</b><small>raiz ALLY</small></span>
+              <span class="chip chip-cortex"><b>THREAT</b><small>raiz THREAT</small></span>
+              <span class="chip"><b>abaixo de 0,578</b><small>→ UNKNOWN (ruído)</small></span>
+            </div>
+          </div>
+
+          <div class="connector" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2 V22 M4 16 L11 24 L18 16" fill="none" stroke="var(--c-limbic)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <!-- Límbico + Cerebelo lado a lado -->
+          <div class="split">
+            <div class="layer layer-limbic">
+              <div class="l-head">
+                <span class="dot dot-limbic"></span><h3>Avaliador límbico</h3>
+                <span class="tag tag-ok">funciona sobre vetores girados</span>
+                <span class="tag tag-ok">regulador emocional aplicado</span>
+              </div>
+              <p class="desc">O “código límbico”: o Palácio Mental traduzido como sistema límbico. Lê o estado afetivo do input e decide o destino de cada ciclo.</p>
+              <ul class="mini-list">
+                <li><span class="mono">familiaridade</span> — pico de ressonância do conceito</li>
+                <li><span class="mono">contradição C</span> — co-ativação ALLY × THREAT acima do ruído</li>
+                <li><span class="mono">novidade</span> — distância até o limiar, só quando há sinal</li>
+                <li><span class="mono">tensão de eco</span> — acumula C + novidade, decai ×0,85 por ciclo</li>
+                <li>Decide: <strong>standby</strong>, <strong>deliberar</strong>, <strong>sintetizar</strong> — e escolhe o tempo de maturação T</li>
+                <li><span class="mono">regulador emocional</span> — medo = ativação de THREAT · conflito = ALLY × THREAT · calma = familiaridade × (1 − medo) · curiosidade = 1 − familiaridade (só acima do piso de ruído)</li>
+                <li>Medo sozinho força <strong>síntese T=10 + guardar</strong>; curiosidade manda <strong>explorar em T=12 sem guardar</strong>; episódio reconhecido nunca é forçado</li>
+                <li>A <span class="mono">variable_maturation_T</span> é a <strong>regra base</strong> do T no <span class="mono">run_flow</span>; regulador emocional e negação fazem <em>override</em> por cima (medo → T=10 · curiosidade → T=12 · negação → T=10)</li>
+                <li>O regulador só calibra T e guardar/não guardar — não toca DecaNet, SIDIS nem raízes</li>
+              </ul>
+            </div>
+            <div class="layer layer-palace">
+              <div class="l-head">
+                <span class="dot dot-palace"></span><h3>Palácio Mental</h3>
+                <span class="tag tag-ok">na base atual</span>
+              </div>
+              <p class="desc">A memória de episódios. Só entra episódio novo quando há síntese — o límbico decide o que vale guardar.</p>
+              <ul class="mini-list">
+                <li>Guarda a <span class="mono">assinatura</span> do episódio + os <span class="mono">vetores das palavras</span></li>
+                <li>Reconhece <strong>paráfrases</strong>: exige ≥2 palavras casadas e cobertura ≥ 0,5</li>
+                <li>Reconhecido → não sintetiza de novo: sai como <span class="mono">RECOGNISED IN PALACE</span></li>
+                <li>É o filtro que poupa o córtex: memória muscular resolve em T=4</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="connector" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2 V22 M4 16 L11 24 L18 16" fill="none" stroke="var(--c-brain)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="conn-note">o límbico manda deliberar → a base executa</p>
+
+          <!-- Cerebelo -->
+          <div class="layer layer-brain">
+            <div class="l-head">
+              <span class="dot dot-brain"></span><h3>A base fechada — o “cerebelo”</h3>
+              <span class="role">não se mexe · todo o resto se acopla a ela</span>
+              <span class="tag tag-ok">implementado e testado</span>
+            </div>
+            <p class="desc">O núcleo rápido e automático: codifica, reconhece, decide atenção e roda a dialética. Os compartimentos novos expandem <em>em volta</em> dela, por setores — o germe de tudo já está aqui dentro.</p>
+            <div class="chips">
+              <span class="chip chip-brain"><b>Encoder linguístico</b><small>tokens → raízes, negação por XOR, ordem por bigramas</small></span>
+              <span class="chip chip-brain"><b>evaluate_concept_full</b><small>pico positivo × pico negado: VETO + flag de contradição</small></span>
+              <span class="chip chip-brain"><b>emotional_regulator</b><small>medo, conflito, calma e curiosidade calibram T e o guardar</small></span>
+              <span class="chip chip-brain"><b>evaluate_episode</b><small>assinatura + palavras vs. Palácio</small></span>
+              <span class="chip chip-brain"><b>SIDIS</b><small>atenção seletiva: standby × deliberação</small></span>
+              <span class="chip chip-brain"><b>DecaNet</b><small>os 10 campos dialéticos — seção 03</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. DECANET ================= -->
+      <section aria-labelledby="s3">
+        <div class="sec-head"><span class="num">03</span><h2 id="s3">DecaNet — os 10 campos dialéticos</h2></div>
+        <p class="sec-lede">Quando o límbico manda deliberar com síntese, o vetor atravessa os campos em sequência. Cada campo é uma operação de bits sobre o estado atual, o atrator e a história. Toque num campo para ver o que ele faz. O campo 10 é o de Mário Ferreira dos Santos restaurado: <strong>Síntese Invariante/Variante</strong>, ancorada na origem e no atrator.</p>
+        <div class="panel">
+          <div class="fields" id="fields" role="group" aria-label="Campos da DecaNet"></div>
+          <div class="field-detail" id="fieldDetail" aria-live="polite"></div>
+          <p class="seq" style="margin-top:12px">
+            Traço de maturação medido (assinatura aliado+arma, ressonância com ALLY): passo 3 (Graduação) <strong>0,848</strong> → após as Oposições cai a ~0,47–0,49 → passo 10 (Síntese) recupera para <strong>0,876</strong>. Antes da troca do campo 10, a síntese recuperava só até 0,544 — abaixo do limiar, inutilizável como atrator.
+          </p>
+          <p class="seq" style="margin-top:8px">
+            E o comportamento do campo 10 depende da <strong>âncora</strong> que ele recebe: âncora = estado anterior (modo A), âncora = primeira síntese fixa (modo B) ou âncora = bundling da primeira síntese com a assinatura anterior (modo C) produzem três modos distintos, caracterizados na seção 07.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 4. SIDIS + MATURAÇÃO ================= -->
+      <section aria-labelledby="s4">
+        <div class="sec-head"><span class="num">04</span><h2 id="s4">SIDIS, maturação variável e o regulador emocional</h2></div>
+        <p class="sec-lede">Nem todo input merece deliberação. O SIDIS decide entre dormir e pensar; se há síntese, a maturação escolhe <em>quanto</em> pensar — como na biologia, cada sistema tem seu T: o conhecido é memória muscular, o desconhecido pede um segundo ciclo. E o regulador emocional calibra esse T como as emoções calibram um humano: o medo sozinho já freia e manda sintetizar, a calma acelera, a curiosidade manda explorar sem guardar ainda.</p>
+        <div class="tool-grid">
+          <div class="panel tool">
+            <h3>O portão do SIDIS</h3>
+            <p class="sub">Sem sinal conceitual e sem pressão de tensão, o chip entra em standby por 2u em vez de deliberar à toa (o caso GIGO: “flutuação quântica não-euclidiana no reator de plasma” → standby).</p>
+            <p class="eq">M_base = A · e<sup>(B · tensão)</sup> &nbsp;·&nbsp; A = 0,55 · B = 0,20<br/>standby ⇔ sem sinal ∧ M_base &lt; M_CRIT = 1,25</p>
+            <ul class="mini-list">
+              <li>A tensão de eco decai <span class="mono">×0,85</span> a cada ciclo — uma contradição antiga não pune o futuro para sempre</li>
+              <li>O termo oscilatório M_t é só diagnóstico: quem decide o portão é M_base, puramente tensão</li>
+              <li>Energia: <span class="mono">4u por passo</span> de deliberação · <span class="mono">2u</span> em standby</li>
+            </ul>
+            <div class="consts">
+              <span class="chip">σ do acaso ≈ 0,0156</span>
+              <span class="chip">piso de ruído 0,5625</span>
+              <span class="chip">convergência τ = 0,78</span>
+              <span class="chip">contradição dispara &gt; 0,35</span>
+              <span class="chip">novidade conta até 0,65</span>
+            </div>
+          </div>
+
+          <div class="panel tool">
+            <h3>Calculadora de maturação T</h3>
+            <p class="sub">Mova os controles e veja a regra determinística do código escolher T, a sequência de campos e o custo — a síntese é sempre o campo 10, chamado como último passo, qualquer que seja T. No <span class="mono">run_flow</span>, esta regra — <span class="mono">variable_maturation_T</span> — é a <strong>regra base</strong>: o regulador emocional e a negação fazem <em>override</em> por cima dela (medo → T=10, curiosidade → T=12, negação → T=10), com comportamento idêntico ao de antes e sem branch morta. Painel do regulador logo abaixo.</p>
+            <div class="ctl">
+              <label for="famRange">Familiaridade (ressonância do conceito) <output id="famOut">0,97</output></label>
+              <input type="range" id="famRange" min="0.40" max="1.00" step="0.01" value="0.97" />
+            </div>
+            <div class="ctl">
+              <label for="conRange">Contradição C (ALLY × THREAT) <output id="conOut">0,00</output></label>
+              <input type="range" id="conRange" min="0" max="1" step="0.01" value="0" />
+            </div>
+            <div class="verdict" id="tVerdict" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h3 style="font-size:1.02rem; margin-bottom:4px">O regulador emocional <span class="tag tag-ok">aplicado na base</span></h3>
+          <p style="font-size:.9rem; color:var(--ink2); margin-bottom:12px; max-width:54rem">Em humanos, quem calibra o sistema são as emoções — e era isso que faltava. A regra antiga só sintetizava com contradição ALLY+THREAT, então uma ameaça sozinha (o calor de 65°C do teste térmico, sem aliado junto) era tratada como rotina rápida, convergência em T=6. O regulador são quatro números calculados dos picos que o límbico já tem, mais uma regra de sobreposição: ele só muda o T e se o episódio é guardado — nunca os campos da DecaNet, o SIDIS ou as raízes. Toque num caso medido para ver a calibragem.</p>
+          <div class="consts" style="margin:0 0 12px">
+            <span class="chip"><b>medo</b> = ativação do pico THREAT</span>
+            <span class="chip"><b>conflito</b> = contradição ALLY × THREAT</span>
+            <span class="chip"><b>calma</b> = familiaridade × (1 − medo)</span>
+            <span class="chip"><b>curiosidade</b> = 1 − familiaridade, só com sinal acima do piso de ruído (0,5625)</span>
+          </div>
+          <div class="reg-fields" id="regCases" role="group" aria-label="Casos medidos do regulador emocional"></div>
+          <div class="field-detail" id="regDetail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 5. SILHUETA ================= -->
+      <section aria-labelledby="s5">
+        <div class="sec-head"><span class="num">05</span><h2 id="s5">A silhueta de Langer</h2></div>
+        <p class="sec-lede">O símbolo não precisa do objeto inteiro: basta uma fração dos bits para a mente desempacotar o conceito. No teste, a raiz CAT degradada continua sendo reconhecida como CATTINESS até bem perto do limiar — e um vetor aleatório, nunca.</p>
+        <div class="tool-grid">
+          <div class="panel tool">
+            <h3>Quanto da silhueta basta?</h3>
+            <p class="sub">Arraste a fração de bits preservados. A curva esperada é <span class="mono">0,5 + 0,5 × fração</span>; os pontos marcados são as medições reais do teste.</p>
+            <div class="ctl">
+              <label for="silRange">Bits preservados <output id="silOut">50%</output></label>
+              <input type="range" id="silRange" min="0" max="100" step="1" value="50" />
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill" id="silBar"></div>
+              <div class="bar-thresh" style="left:29.7%"></div>
+            </div>
+            <div class="verdict" id="silVerdict" aria-live="polite"></div>
+          </div>
+          <div class="panel tool">
+            <h3>As medições (raiz CAT)</h3>
+            <p class="sub">Teste de silhueta adicionado em 06/12/2026 e aprovado em todos os pontos de controle.</p>
+            <div class="nums" style="flex-direction:column; align-items:stretch">
+              <span class="num good">50% dos bits → ressonância <b>0,778</b> → CATTINESS</span>
+              <span class="num good">30% dos bits → ressonância <b>0,656</b> → CATTINESS</span>
+              <span class="num good">20% dos bits → ressonância <b>0,615</b> → CATTINESS</span>
+              <span class="num badn">10% dos bits → ressonância <b>0,556</b> → UNKNOWN</span>
+              <span class="num badn">vetor aleatório → UNKNOWN</span>
+            </div>
+            <p class="sub" style="margin-top:12px">É este mecanismo que permite ao sentido entregar só a silhueta: o campo 10 reconstrói o restante preservando o invariante.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. RESULTADOS ================= -->
+      <section aria-labelledby="s6">
+        <div class="sec-head"><span class="num">06</span><h2 id="s6">A linha de resultados</h2></div>
+        <p class="sec-lede">Tudo abaixo foi medido rodando o código, com a base intacta. “Emergência”, aqui, tem critério: generalizar para o que não foi treinado, acima do limiar, com os controles em silêncio.</p>
+        <div class="results">
+          <div class="result">
+            <div class="r-head"><h3>Emergência — E1 a E5</h3><span class="tag tag-ok">veredito: emergência demonstrada neste teste</span></div>
+            <p>Após trocar o campo 10 pela síntese Invariante/Variante de Mário, o teste que antes parava em “memória” passou inteiro. O E3 era o ponto de falha: a síntese final não se parecia com o que foi treinado.</p>
+            <div class="nums">
+              <span class="num good">E3 · h_final × ALLY <b>0,865</b></span>
+              <span class="num good">E3 · h_final × assinatura de treino <b>0,872</b></span>
+              <span class="num good">E3 · paráfrases <b>0,754 / 0,706</b></span>
+              <span class="num good">E5a · conhecido, T=4 (16u) → hold-outs <b>0,828 / 0,876</b></span>
+              <span class="num good">E5b · ruído 40%, T=12 (48u) → <b>0,762 / 0,796</b> (T fixo 10: 0,693 / 0,737)</span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Benchmark fora do vocabulário — B1 a B6</h3><span class="tag tag-ok">generalização por família de raiz</span></div>
+            <p>Quatro raízes novas, nunca vistas no fluxo principal — LIGHT, HEAT, MUSIC, DOOR — em 20 itens. Passa para famílias de raiz; não é vocabulário aberto, e o infográfico não finge que é.</p>
+            <div class="nums">
+              <span class="num good">treino <b>1,000</b> em T=4</span>
+              <span class="num good">hold-outs <b>0,820–0,857</b></span>
+              <span class="num good">ruído 40%: T variável <b>0,755 / 0,761</b> × T fixo <b>0,703 / 0,707</b></span>
+              <span class="num good">silhuetas <b>0,833 / 0,841</b></span>
+              <span class="num good">contradições em T=10 <b>0,894 / 0,903</b></span>
+              <span class="num good">ablação DecaNet × só bundling: <b>+0,036</b> em média</span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Compartimentos — o teste seco das chaves</h3><span class="tag tag-dry">base intocada · chave de 1 par âncora</span></div>
+            <p>Áudio e visão como espaços independentes, chave XOR aprendida de um único par (miado + gato visto). O rugido — nunca apresentado — atravessou os compartimentos e foi reconhecido. E o teste expôs a condição dos offsets compartilhados.</p>
+            <div class="nums">
+              <span class="num good">C1 · rugido só em áudio → CATTINESS <b>0,702</b> (previsão do Gemini: ~0,68)</span>
+              <span class="num good">C1 · ronrono → <b>0,729</b></span>
+              <span class="num good">C2 · controles sem rotação / chave errada ≈ <b>0,48</b> → UNKNOWN</span>
+              <span class="num badn">C3 · raízes independentes: ALLY <b>0,472</b> · THREAT <b>0,500</b> · C = <b>0,00</b> → standby</span>
+              <span class="num good">C4 · offsets compartilhados: ALLY <b>0,869</b> · THREAT <b>0,721</b> · C = <b>0,72</b> → síntese T=10 + episódio guardado</span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Regulador emocional — do teste seco à base</h3><span class="tag tag-ok">aplicado na base</span></div>
+            <p>Medo, conflito, calma e curiosidade, calculados dos picos que o límbico já tinha. O regulador fechou o gap do teste térmico — ameaça sozinha agora freia o sistema — sem tocar nos campos da DecaNet, no SIDIS nem nas raízes. Depois de aplicado: emergência E1–E5 e benchmark B1–B6 continuam passando, e o ciclo 4 do fluxo principal passou a ser marcado [FEAR/CONFLICT].</p>
+            <div class="nums">
+              <span class="num good">E1 · quente 65°C sozinho: medo <b>0,81</b> → T 6 → <b>10</b>, síntese + guardar</span>
+              <span class="num good">E2 · gato + calor morno: calma <b>1,00</b> → T=4, memória muscular</span>
+              <span class="num good">E3 · aliado + quente / aliado + arma: conflito <b>1,00</b> → T=10</span>
+              <span class="num good">E4 · silhueta de gato 20%: curiosidade <b>0,38</b> → T 8 → <b>12</b>, explorar sem guardar</span>
+              <span class="num good">E5 · vento <b>0,537</b> / aleatório <b>0,493</b> → standby, curiosidade não dispara no ruído</span>
+              <span class="num good">E6 · parceiro de rotina → convergência T=6</span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Negação — VETO + flag de contradição</h3><span class="tag tag-ok">aplicado · VETO 4/4 no benchmark</span></div>
+            <p>A regra é simples: um conceito negado acima do limiar veta aquele conceito, seja qual for o pico positivo. E se positivo e negado forem reais ao mesmo tempo, o flag marca contradição e o fluxo sintetiza em T=10, em vez de só descartar. Antes de aplicar, as alternativas foram ao teste seco: o B1 do Gemini consertava o caso por 0,011 mas quebrava um positivo de rotina (“a partner arrived” → UNKNOWN), e o B2 preservava os positivos mas não consertava nada — o VETO passou em tudo, com margem.</p>
+            <div class="nums">
+              <span class="num good">“not cat” → CATTINESS vetado · pico negado <b>1,000</b></span>
+              <span class="num good">“an ally is not a friend” → ALLY vetado · flag de contradição <b>verdadeiro</b></span>
+              <span class="num good">“lamp without light” → UNKNOWN · negado <b>0,866</b> · flag verdadeiro</span>
+              <span class="num good">“heater without warm” → UNKNOWN · negado <b>0,844</b></span>
+              <span class="num badn">antes: “lamp without light” passava errado com pico <b>1,000</b></span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Fluxo principal — 8 ciclos</h3><span class="tag tag-ok">160u no total · 3 episódios no Palácio</span></div>
+            <p>Ciclos 1 a 6 inalterados: ruído → standby; gato e parceiro → convergência; aliado com arma → contradição [FEAR/CONFLICT], síntese e aprendizado; a repetição → episódio reconhecido no Palácio; frase sem sinal → GIGO/standby. O lote 2 (08/12/2026) acrescentou dois ciclos que exercitam caminhos que o demo não mostrava: o <strong>ciclo 7</strong>, medo sozinho sem episódio prévio, e o <strong>ciclo 8</strong>, negação com flag de contradição sintetizando em direção ao conceito vetado.</p>
+            <div class="nums">
+              <span class="num">conhecido T=4 → <b>16u</b></span>
+              <span class="num">parceiro T=6 → <b>24u</b></span>
+              <span class="num">contradição T=10 → <b>40u</b></span>
+              <span class="num">desconhecido ruidoso T=12 → <b>48u</b></span>
+              <span class="num">standby → <b>2u</b></span>
+              <span class="num good">ciclo 7 · “a weapon is coming at me” → medo sozinho · THREAT <b>1,000</b> · síntese T=10 · guarda <b>EPISODE_2</b></span>
+              <span class="num good">ciclo 8 · “An ally is not a friend” → negação + flag de contradição · síntese T=10 em direção a <b>ALLY</b> (o vetado) · guarda <b>EPISODE_3</b></span>
+              <span class="num">Palácio ao fim do fluxo: <b>3 episódios</b></span>
+            </div>
+          </div>
+          <div class="result">
+            <div class="r-head"><h3>Testes secos v2 — silhueta T e medo em episódio reconhecido</h3><span class="tag tag-dry">base intocada · decisão: não aplicar</span></div>
+            <p><strong>Silhueta T v2</strong> (3 seeds por caso, margem “clara” definida antes como ≥ 0,02, custo de energia no veredito): em fidelidade à raiz, o T=4 venceu os <strong>20 casos</strong> de novo, e o T=8 não ganhou do T=6 por 0,02 em <strong>nenhum</strong> caso. A banda proposta de familiaridade 0,70–0,80 → T=8 <strong>não foi aplicada</strong> — a vantagem do T=10 vista no B3 era em fidelidade ao input, outra métrica, não à raiz.</p>
+            <p><strong>Medo em episódio reconhecido v2:</strong> a política atual, <strong>P0</strong> — episódio reconhecido não se mexe — continua correta. A variante reforçada P1b, com peso na assinatura e limite de palavras, <strong>quebrou</strong> o hold-out do parceiro: o reconhecimento foi para zero, porque a cobertura caiu para 2/6 &lt; 0,5. Guardar a síntese em vez da assinatura bruta (P2b) não mudou nada, e o contador de ameaça (P3) é grátis, mas nada o lê ainda.</p>
+            <div class="nums">
+              <span class="num good">silhueta v2 · T=4 vence <b>20/20</b> casos em fidelidade à raiz (3 seeds)</span>
+              <span class="num good">silhueta v2 · T=8 × T=6 com margem ≥ 0,02: <b>0 casos</b> → banda 0,70–0,80 → T=8 <b>não aplicada</b></span>
+              <span class="num good">medo reconhecido · P0 (não atualizar) <b>mantido</b></span>
+              <span class="num badn">P1b · hold-out do parceiro → reconhecimento <b>zero</b> · cobertura <b>2/6 &lt; 0,5</b></span>
+              <span class="num">P2b · guardar a síntese: hold-outs <b>0,770 / 0,745</b> — sem mudança</span>
+              <span class="num">P3 · contador de ameaça: custo <b>0u</b>, mas <b>nada o lê</b> ainda</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7. CAMPO 10 FINAL ================= -->
+      <section aria-labelledby="s7">
+        <div class="sec-head"><span class="num">07</span><h2 id="s7">Campo 10 — a caracterização final (v8)</h2></div>
+        <p class="sec-lede">A investigação empírica do campo 10 fechou na v8, com uma refutação honesta no meio do caminho. O achado central: o campo 10 é um <strong>operador de consolidação parametrizado pela âncora</strong> que recebe — trocar a âncora troca o modo, e cada modo tem assinatura própria, medida com variância e invariante à dimensão D. Escolher o modo em produção é uma decisão de design (um trade-off), não uma propriedade do mecanismo.</p>
+        <div class="stack">
+
+          <div class="panel">
+            <h3>Tabela 1 — os três modos e suas assinaturas <span class="tag tag-ok">D-invariantes</span></h3>
+            <p>Assinaturas medidas no planalto da cadeia (ressonância do estado final h contra a primeira síntese h1 e contra a assinatura de entrada sig). O spread também foi medido: o modo A é apertado (sd ≈ 0,007); B e C são mais largos (0,05–0,07), amplitude de órbita, não ruído de medição.</p>
+            <div class="rtable" role="table" aria-label="Assinaturas dos três modos do campo 10">
+              <div class="rrow head cols-modes" role="row"><span>Modo</span><span>Âncora do campo 10</span><span>h × h1</span><span>h × sig</span></div>
+              <div class="rrow cols-modes" role="row"><span class="mono"><b>A</b></span><span>consolidação autorreferente — âncora = <span class="mono">h_prev</span>, o estado anterior</span><span class="mono"><b>0,698</b></span><span class="mono"><b>0,579</b></span></div>
+              <div class="rrow cols-modes" role="row"><span class="mono"><b>B</b></span><span>perseverança do lema — âncora = <span class="mono">h1</span>, a primeira síntese, fixa: o lema é sagrado e cada experiência nova é absorvida sem alterá-lo</span><span class="mono"><b>0,881</b></span><span class="mono"><b>0,746</b></span></div>
+              <div class="rrow cols-modes" role="row"><span class="mono"><b>C</b></span><span>composição explícita — âncora = <span class="mono">bundling([h1, sig_prev])</span>: o lema evolui com cada experiência</span><span class="mono"><b>0,781</b></span><span class="mono"><b>0,747</b></span></div>
+            </div>
+            <p style="margin-top:10px">Em produção, o <span class="mono">run_flow</span> passa como atrator a assinatura do episódio reconhecido ou o vetor do conceito — nunca uma síntese encadeada. O encadeamento é um modo dos testes secos, não da base.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Tabelas 2 e 4 — contração em duas dimensões e D-independência</h3>
+            <p>O campo 10 é contrátil sob perturbação de <strong>estado</strong> e sob perturbação de <strong>input</strong> — mas de jeitos diferentes, e essa diferença é a assinatura do mecanismo: o estado é esquecido (o passado não importa); o input é parcialmente absorvido (o presente importa, atenuado pelo bundling).</p>
+            <div class="nums">
+              <span class="num good">contração sob estado · todos os modos <b>0,963–1,000</b></span>
+              <span class="num good">contração sob input (ruído de 15%) · A/B <b>0,929</b> · C <b>0,90 ± 0,01</b></span>
+              <span class="num good">decomposição · C com âncora limpa × origem ruidosa <b>0,933</b> ≈ A <b>0,929</b></span>
+              <span class="num good">D-independência estatística · range <b>≤ 0,04</b> entre 3 seeds × 3 valores de D</span>
+              <span class="num good">robustez a stream · A/B estáveis · C varia <b>0,65–0,80</b> (rastreamento, como esperado)</span>
+            </div>
+            <p style="margin-top:10px">A decomposição sobrevive a tudo o que veio depois: a origem ruidosa contribui <strong>igual</strong> para A e para C, e a sensibilidade extra de C vem inteiramente do <span class="mono">sig_prev</span> ruidoso dentro da sua âncora. Os valores avulsos 0,905 (v5) e 0,889 (v6) são sorteios da mesma distribuição — o número a reportar é a faixa <strong>0,90 ± 0,01</strong>, não os extremos.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Tabela 3 — a curva de ruído em 4 pontos: A satura, C não</h3>
+            <p>Diferença final (1 − ressonância) entre a cadeia limpa e a cadeia com ruído de input, por taxa de ruído. É o resultado empírico mais forte da série — e é uma <strong>assimetria</strong>, não um fator constante.</p>
+            <div class="rtable" role="table" aria-label="Curva de ruído dos modos A e C">
+              <div class="rrow head cols-noise" role="row"><span>Taxa de ruído</span><span>A diff</span><span>C diff</span><span>C / A</span></div>
+              <div class="rrow cols-noise" role="row"><span class="mono">5%</span><span class="mono">0,052</span><span class="mono">0,042</span><span class="mono">0,81</span></div>
+              <div class="rrow cols-noise" role="row"><span class="mono">15%</span><span class="mono">0,071</span><span class="mono">0,111</span><span class="mono">1,56</span></div>
+              <div class="rrow cols-noise" role="row"><span class="mono">30%</span><span class="mono">0,094</span><span class="mono">0,185</span><span class="mono">1,97</span></div>
+              <div class="rrow cols-noise" role="row"><span class="mono">45%</span><span class="mono">0,099</span><span class="mono">0,255</span><span class="mono">2,58</span></div>
+            </div>
+            <div class="trade">
+              <div class="tbox"><strong>Modo A — teto de ruído ≈ 0,10</strong>De 30% para 45% de ruído, A quase não se move (0,094 → 0,099). A contração absorve o ruído acima de um limiar: ele não acumula. Estável por design — bom para robustez.</div>
+              <div class="tbox"><strong>Modo C — crescimento ~linear, sem teto visível</strong>Acima de 5%, C cresce ~0,07 a cada 0,15 de taxa, sem teto até 45%. O modo acumula ruído porque rastreia o input: sensível por design — bom para seguir informação nova, ruim para robustez.</div>
+            </div>
+            <p style="margin-top:10px">A razão C/A vai de <strong>0,81 a 2,58</strong>: o √2 (1,41) não é lei, nem limite, nem direção — em 5% de ruído, C é <em>menos</em> sensível que A. A escolha de modo em produção é a escolha deste trade-off: <strong>estabilidade × sensibilidade</strong>, não “qual é melhor”.</p>
+          </div>
+
+          <div class="panel">
+            <h3>O modelo refutado — que entra nos resultados como achado <span class="tag tag-dry">v7–v8</span></h3>
+            <p>O modelo de voto majoritário por fração de discordância parecia fechar em 15%: assumindo que os votos limpos discordam em 50% dos bits, ele previa 15% × 50% = 7,5% de diferença — contra 7,1% medidos no modo A. A v8 mediu a suposição dentro do próprio campo 10, e ela caiu: a fração real de discordância entre <span class="mono">window_bundle</span> e âncora é <strong>0,139 (A)</strong> e <strong>0,346 (B)</strong>, não 0,50. Com a fração real, o modelo prevê 0,021 — e o medido continua 0,071. O ajuste em 15% era coincidência do 50% assumido, não da mecânica.</p>
+            <p style="margin-top:8px">O erro era estrutural: o modelo supunha o ruído agindo <strong>uma vez, num voto de 3</strong>. Mas a origem ruidosa entra como <span class="mono">h0</span> do dialético inteiro — é agrupada com a âncora no campo 0, de novo no 2, de novo no 5, de novo no 10, e o resultado de cada campo alimenta o próximo. Depois de 10 campos e 50 hops, a diferença final é uma <strong>propriedade emergente da trajetória</strong>, não um voto majoritário. A contração ao longo dos hops atenua parte do ruído e amplifica outra, conforme o modo.</p>
+            <div class="quote">
+              <p>“A simple majority-vote disagreement model predicts A's 15% noise diff at 0.021; the measured diff is 0.071. The model fails because noise enters as h0 and propagates through 10 fields and 50 hops — the final diff is an emergent trajectory property, not a one-step vote. The empirical finding stands: mode A has a noise ceiling near 0.10, mode C grows linearly in the measured range, and the C/A ratio varies from 0.81 to 2.58 across noise rates — no constant factor, not even √2.”</p>
+            </div>
+            <div class="nums">
+              <span class="num badn">fração de discordância assumida <b>0,50</b> → medida <b>0,139 (A) · 0,346 (B)</b></span>
+              <span class="num badn">modelo com a fração real prevê <b>0,021</b> · medido <b>0,071</b> → modelo refutado</span>
+              <span class="num badn">segundo modelo refutado (v4) · spread ∝ 1/√D — o spread fica ~plano entre D = 512–4096</span>
+              <span class="num good">o que fica de pé · A tem teto de ruído, C cresce linear, a razão varia — medido, não derivado</span>
+            </div>
+            <p style="margin-top:10px">Correções de confundimento documentadas ao longo da série: <strong>v3</strong> (sementes independentes por D no scaling), <strong>v5/v6</strong> (0,905 × 0,889 era variação de sorteio, não correlação — reporta-se 0,90 ± 0,01), <strong>v7</strong> (o modelo de discordância só valia como aproximação local em 15%; em 30% já quebrava) e <strong>v8</strong> (a fração real medida refuta o modelo de vez). Nenhum resultado empírico anterior muda com a refutação — o que cai é a explicação, não as medições.</p>
+          </div>
+
+          <div class="panel">
+            <h3>O próximo passo é escrita — a estrutura do paper</h3>
+            <p>Não há próximo teste que mude o resultado: pontos novos na curva (22,5%, 60%) refinariam a <em>forma</em> da saturação, mas a forma não é a afirmação. A afirmação — A satura, C não, e a razão varia — está estabelecida com 4 pontos. A estrutura proposta pelo comentário final, com o que já está medido:</p>
+            <div class="rtable" role="table" aria-label="Estrutura proposta do paper">
+              <div class="rrow head cols-paper" role="row"><span>Seção</span><span>Conteúdo</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>1 · Abstract</b></span><span>O campo 10 como operador parametrizado por âncora, com três modos; caracterização empírica com assinaturas D-invariantes; contração sob estado e input; assimetria de ruído.</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>2 · Introduction</b></span><span>Consolidação × composição; por que a escolha de âncora é design, não destino.</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>3 · Method</b></span><span>O chip base; o campo 10 com a síntese Invariante/Variante; os três modos A/B/C.</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>4 · Results</b></span><span>Tabela 1 (assinaturas dos modos, com sd) · Tabela 2 (contração estado × input, com a decomposição origem/âncora) · Tabela 3 (curva de ruído em 4 pontos) · Tabela 4 (D-scaling multi-seed).</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>5 · Refuted models</b></span><span>A fração de discordância (v8) e o spread ∝ 1/√D (v4), como achados — não como falhas escondidas.</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>6 · Discussion</b></span><span>Perseverança × composição como escolha de trade-off; o que falta (encoder, produção).</span></div>
+              <div class="rrow cols-paper" role="row"><span class="mono"><b>7 · Limitations</b></span><span>Vocabulário fechado; encoder de texto artesanal; modo B ainda não implementado em produção.</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= 8. ABERTO ================= -->
+      <section aria-labelledby="s8">
+        <div class="sec-head"><span class="num">08</span><h2 id="s8">Diagnósticos abertos e próximo passo</h2></div>
+        <div class="open-grid">
+          <div class="open-item">
+            <span class="tag tag-ok">resolvido</span>
+            <h3>Negação com escopo — VETO aplicado</h3>
+            <p>O <span class="mono">evaluate_concept_full</span> agora compara pico positivo e pico negado: negado acima do limiar veta o conceito, e positivo + negado reais juntos levantam o flag de contradição para a síntese. “Lamp without light” e “heater without warm” viraram UNKNOWN — o diagnóstico que esta página trazia como aberto fechou em 08/12/2026. Leitura honesta que fica: “um aliado não é um amigo” não é UNKNOWN, é contradição — e é o flag que trata disso.</p>
+          </div>
+          <div class="open-item">
+            <span class="tag tag-dry">próximo passo</span>
+            <h3>Raízes com offsets compartilhados</h3>
+            <p>O teste C3/C4 mostrou a condição: para a chave alinhar o mapa inteiro, visão, áudio e córtex precisam nascer com a mesma geometria de offsets. Isso redefine como as raízes são geradas — sem tocar em DecaNet, SIDIS ou no avaliador límbico, que já funcionaram sobre os vetores girados.</p>
+          </div>
+          <div class="open-item">
+            <span class="tag tag-plan">expansão por setores</span>
+            <h3>Novos sentidos, mesma base</h3>
+            <p>O sensor térmico já passou no teste seco — gradiente de 25°C a 80°C, com o quente virando THREAT — e é o próximo a virar compartimento, com sua chave própria; o tato vem depois. A pergunta deixada em aberto é se o chip aprende cada chave sozinho a partir do par âncora, sem chave definida à mão.</p>
+          </div>
+          <div class="open-item">
+            <span class="tag tag-plan">decisão de design</span>
+            <h3>Modo B em produção</h3>
+            <p>A caracterização está sólida há várias versões: perseverança do lema, contrátil sob estado (1,000) e sob input (0,929), D-invariante, estável entre streams. Promover sínteses reconhecidas repetidas vezes a um <span class="mono">LEMMA_CORE[nome]</span> implementaria o que o teste seco já provou. Falta a decisão, não a evidência — por isso o paper o lista como limitação enquanto não for aplicado.</p>
+          </div>
+          <div class="open-item">
+            <span class="tag tag-dry">próximo passo</span>
+            <h3>Escrita do paper</h3>
+            <p>Com a v8, a investigação empírica do campo 10 está completa: três modos caracterizados, contração em duas dimensões, assimetria de ruído quantificada, decomposição das fontes, D-independência estatística e dois modelos refutados honestamente. A estrutura de 7 seções e as quatro tabelas de resultados estão mapeadas na seção 07 — o trabalho agora é de escrita.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>Sistema TCOE</strong> — Teoria da Correlação Ontológica Evolutiva aplicada a um chip hiperdimensional binário (1024D), com atenção seletiva SIDIS, dialética DecaNet de 10 campos, maturação variável, regulador emocional, negação por VETO e Palácio Mental.</p>
+        <p class="mono" style="margin-top:6px">Aplicações-irmãs da mesma teoria: DecaNet (diagnóstico médico, dados sintéticos) · HSDM (modelagem estrutural-demográfica com SIDIS). Números desta página: medições dos testes E1–E5, B1–B6, silhueta, compartimentos, térmico, regulador emocional, negação VETO e testes secos v2 (silhueta T e medo em episódio reconhecido) e a caracterização do campo 10 nos testes secos de âncora v3–v8 (modos A/B/C, contração sob estado e input, decomposição de ruído, curva de ruído em 4 pontos e modelo de discordância refutado), rodados sobre tcoe_chip_en.py e sobre testes secos com a base intacta.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var fmt = function (x) { return x.toFixed(2).replace(".", ","); };
+
+        /* ---------- DecaNet fields ---------- */
+        var FIELDS = [
+          { n: "Campo 1", t: "Afirmação", d: "Mistura real com o atrator: o estado atual vota junto do conceito-alvo e de uma máscara fixa. É o “sim” inicial da dialética — o vetor se ancora no que reconheceu.", op: "bundling([h, atrator, AFFIRMATION_MASK])" },
+          { n: "Campo 2", t: "Negação", d: "Inverte ~15% dos bits. A tese é negada de propósito: o que sobreviver à negação parcial é sinal; o resto era ruído de superfície.", op: "h ⊕ NEGATION_MASK (densidade 0,15)" },
+          { n: "Campo 3", t: "Graduação", d: "Estabiliza a convergência com o atrator, que vota duas vezes. É o pico de ressonância do traço de maturação (0,848 no teste aliado+arma).", op: "bundling([h, anterior, atrator, atrator])" },
+          { n: "Campo 4", t: "Neutralidade", d: "Um terceiro olhar sem lado: o estado vota com um vetor neutro determinístico e sua máscara, quebrando empates entre tese e antítese.", op: "bundling([h, NEUTRAL_i, NEUTRALITY_MASK])" },
+          { n: "Campo 5", t: "Potencialidade", d: "Ruído de 5%: abre espaço para o que o vetor ainda pode vir a ser, em vez de fechar cedo demais numa interpretação só.", op: "add_noise(h, 0,05)" },
+          { n: "Campo 6", t: "Intensidade", d: "Reforça o sinal com o estado anterior e o atrator: o que persiste de um passo para o outro ganha peso.", op: "bundling([h, anterior, atrator])" },
+          { n: "Campo 7", t: "Extensividade", d: "Expansão ao longo da dimensão: o vetor rotacionado de 1 bit vota consigo mesmo e com a máscara de extensividade — o conceito se espalha pelo espaço.", op: "bundling([h, rot(h, 1), EXTENSIVITY_MASK])" },
+          { n: "Campo 8", t: "Oposição Racional", d: "XOR com o estado anterior rotacionado: a razão confronta o presente com o passado imediato. Se o resultado zerasse, entra a máscara de oposição — nunca um vetor vazio.", op: "h ⊕ rot(anterior, 1)" },
+          { n: "Campo 9", t: "Oposição Intuitiva", d: "XOR com a máscara intuitiva: o salto não-derivável, que embaralha o que a oposição racional deixou arrumado demais. É aqui que a ressonância despenca (~0,47) antes da síntese.", op: "h ⊕ INTUITIVE_MASK" },
+          { n: "Campo 10", t: "Síntese — Invariante/Variante", d: "O campo original de Mário Ferreira dos Santos, restaurado em 06/12/2026. Bits em que a origem e o atrator concordam são o invariante: vencem a votação e são preservados. Bits em que discordam são o variante: quem decide é a história dialética (a janela dos últimos passos). Foi esta troca que fez o E3 passar de 0,560 para 0,865.", op: "bundling([janela_ponderada, atrator, origem])", synth: true }
+        ];
+        var fieldsEl = $("fields"), detailEl = $("fieldDetail");
+        var buttons = [];
+        function showField(i) {
+          var f = FIELDS[i];
+          buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+          detailEl.innerHTML = "";
+          var h = document.createElement("h3");
+          h.textContent = f.n + " — " + f.t;
+          var p = document.createElement("p");
+          p.textContent = f.d;
+          var op = document.createElement("span");
+          op.className = "op";
+          op.textContent = f.op;
+          detailEl.appendChild(h); detailEl.appendChild(p); detailEl.appendChild(op);
+        }
+        FIELDS.forEach(function (f, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "field-btn" + (f.synth ? " synth" : "");
+          b.setAttribute("aria-pressed", "false");
+          var n = document.createElement("span"); n.className = "n"; n.textContent = f.n;
+          var t = document.createElement("span"); t.className = "t"; t.textContent = f.t;
+          b.appendChild(n); b.appendChild(t);
+          b.addEventListener("click", function () { showField(i); });
+          fieldsEl.appendChild(b);
+          buttons.push(b);
+        });
+        showField(9);
+
+        /* ---------- Maturation T calculator ---------- */
+        var NAMES = ["1 Afirmação", "2 Negação", "3 Graduação", "4 Neutralidade", "5 Potencialidade", "6 Intensidade", "7 Extensividade", "8 Oposição Racional", "9 Oposição Intuitiva", "10 Síntese"];
+        function sequenceFor(T) {
+          var seq = [];
+          for (var s = 1; s < T; s++) { seq.push(NAMES[(s - 1) % 10]); }
+          seq.push("10 Síntese (Invariante/Variante)");
+          return seq.join(" → ");
+        }
+        function computeT(fam, con) {
+          if (con >= 0.5) return { T: 10, why: "Contradição ≥ 0,50: um conflito de verdade precisa atravessar o ciclo completo, campo a campo." };
+          if (fam >= 0.95) return { T: 4, why: "Familiaridade ≥ 0,95: memória muscular. O conhecido resolve rápido e barato — campos 1–3 e a síntese." };
+          if (fam >= 0.75) return { T: 6, why: "Familiaridade ≥ 0,75: terreno conhecido, mas não automático." };
+          if (fam >= 0.578) return { T: 8, why: "Familiaridade acima do limiar de decisão (0,578), sem ser rotina: deliberação quase completa." };
+          return { T: 12, why: "Desconhecido: segundo ciclo — os 10 campos, os campos 1–2 de novo, e só então a síntese. Pensar o desconhecido demora mais que pensar o conhecido." };
+        }
+        var famRange = $("famRange"), conRange = $("conRange");
+        function updateT() {
+          var fam = parseFloat(famRange.value), con = parseFloat(conRange.value);
+          $("famOut").textContent = fmt(fam);
+          $("conOut").textContent = fmt(con);
+          var r = computeT(fam, con);
+          var v = $("tVerdict");
+          v.className = "verdict " + (r.T <= 4 ? "ok" : (r.T >= 10 ? "warn" : ""));
+          v.innerHTML = "";
+          var big = document.createElement("span");
+          big.className = "big";
+          big.textContent = "T = " + r.T + " passos · " + (r.T * 4) + "u";
+          var p = document.createElement("span");
+          p.textContent = r.why;
+          var seq = document.createElement("p");
+          seq.className = "seq";
+          seq.textContent = sequenceFor(r.T);
+          v.appendChild(big); v.appendChild(p); v.appendChild(seq);
+        }
+        famRange.addEventListener("input", updateT);
+        conRange.addEventListener("input", updateT);
+        updateT();
+
+        /* ---------- Emotional regulator cases ---------- */
+        var REG_CASES = [
+          { n: "Caso E1", t: "Quente sozinho — 65°C", d: "O gap que o teste térmico achou: sem aliado junto, não há contradição, e a regra antiga tratava a ameaça como rotina — convergência rápida em T=6. Com o regulador, o medo sozinho já freia o sistema.", op: "medo 0,81 · T 6 → 10 · síntese + episódio guardado" },
+          { n: "Caso E2", t: "Gato + calor morno — 45°C", d: "O calor morno ancora que o gato é vivo, não uma foto. Sem medo e com familiaridade alta, a calma domina e o sistema resolve por memória muscular.", op: "calma 1,00 · T = 4 · memória muscular" },
+          { n: "Caso E3", t: "Aliado + quente / aliado + arma", d: "ALLY e THREAT reais ao mesmo tempo: o conflito é a contradição clássica do sistema, e o regulador confirma o caminho completo com aprendizado.", op: "conflito 1,00 · T = 10 · síntese + episódio guardado" },
+          { n: "Caso E4", t: "Silhueta de gato a 20%", d: "Sinal fraco mas acima do piso de ruído, com familiaridade baixa: a curiosidade manda explorar por mais tempo — mas ainda não guarda, porque o episódio não está confirmado.", op: "curiosidade 0,38 · T 8 → 12 · explorar, sem guardar" },
+          { n: "Caso E5", t: "Vento / vetor aleatório", d: "Familiaridade abaixo do piso de ruído: não há sinal para ser curioso. A curiosidade não dispara no ruído — o chip continua dormindo.", op: "familiaridade 0,537 / 0,493 · standby" },
+          { n: "Caso E6", t: "Parceiro de rotina", d: "Conhecido, sem medo e sem conflito: o regulador não força nada e a regra de maturação segue sozinha.", op: "convergência · T = 6" }
+        ];
+        var regEl = $("regCases"), regDetailEl = $("regDetail");
+        var regButtons = [];
+        function showReg(i) {
+          var c = REG_CASES[i];
+          regButtons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+          regDetailEl.innerHTML = "";
+          var h = document.createElement("h3");
+          h.textContent = c.n + " — " + c.t;
+          var p = document.createElement("p");
+          p.textContent = c.d;
+          var op = document.createElement("span");
+          op.className = "op";
+          op.textContent = c.op;
+          regDetailEl.appendChild(h); regDetailEl.appendChild(p); regDetailEl.appendChild(op);
+        }
+        REG_CASES.forEach(function (c, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "field-btn";
+          b.setAttribute("aria-pressed", "false");
+          var n = document.createElement("span"); n.className = "n"; n.textContent = c.n;
+          var t = document.createElement("span"); t.className = "t"; t.textContent = c.t;
+          b.appendChild(n); b.appendChild(t);
+          b.addEventListener("click", function () { showReg(i); });
+          regEl.appendChild(b);
+          regButtons.push(b);
+        });
+        showReg(0);
+
+        /* ---------- Silhouette ---------- */
+        var MEASURED = { 50: 0.778, 30: 0.656, 20: 0.615, 10: 0.556 };
+        var silRange = $("silRange");
+        function updateSil() {
+          var keep = parseInt(silRange.value, 10);
+          $("silOut").textContent = keep + "%";
+          var expected = 0.5 + 0.5 * (keep / 100);
+          $("silBar").style.width = ((expected - 0.4) / 0.6 * 100) + "%";
+          var v = $("silVerdict");
+          var measured = MEASURED[keep];
+          var ok = expected >= 0.578;
+          v.className = "verdict " + (ok ? "ok" : "bad");
+          v.innerHTML = "";
+          var big = document.createElement("span");
+          big.className = "big";
+          big.textContent = "ressonância esperada " + fmt(expected) + (measured ? " · medido " + fmt(measured) : "");
+          var p = document.createElement("span");
+          if (keep === 0) {
+            p.textContent = "Sem nenhum bit preservado, não há silhueta: é o caso do vetor aleatório → UNKNOWN.";
+          } else if (ok) {
+            p.textContent = "Acima do limiar 0,578 → o córtex reconhece CATTINESS a partir da silhueta.";
+          } else {
+            p.textContent = "Abaixo do limiar 0,578 → UNKNOWN. A forma se perdeu: resta ruído.";
+          }
+          v.appendChild(big); v.appendChild(p);
+        }
+        silRange.addEventListener("input", updateSil);
+        updateSil();
+      })();
+    </script>
+  </body>
+</html>
