@@ -1,6 +1,10 @@
 # TCOE chip — an exploratory reasoning model in 1024-bit vectors
 
+![TCOE logo](docs/assets/tcoe-logo.webp)
+
 Exploratory, unpublished work. Put here so anyone who finds it can use it if it is useful. No paper, no product, no support promised.
+
+> **Watch:** [Plato's Key — a single rotation aligns the senses to the cortex (10 s video)](docs/assets/platos-key.mp4)
 
 > **Interactive infographic:** [`docs/infographic.html`](docs/infographic.html) — the whole system in one visual map, with the results, the refuted models, the tests that were decided not to apply, and an interactive maturation-T calculator. Open that file in a browser for the interactive version. Portuguese version: [`docs/infografico.html`](docs/infografico.html). The sections below carry the same content in text form.
 
