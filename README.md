@@ -1,8 +1,31 @@
+<p align="center">
+  <a href="PAPER.md"><img src="https://img.shields.io/badge/Paper-v21-red" alt="Paper"></a>
+  <a href="https://strangerwasp.github.io/tcoe-chip/infographic.html"><img src="https://img.shields.io/badge/Infographic-interactive-blue" alt="Infographic"></a>
+  <a href="https://strangerwasp.github.io/tcoe-chip/assets/platos-key.mp4"><img src="https://img.shields.io/badge/Video-Platos_Key-orange" alt="Video"></a>
+  <a href="tcoe_chip_en.py"><img src="https://img.shields.io/badge/Code-Python_3.12-green" alt="Code"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="License"></a>
+</p>
+
 # TCOE chip — an exploratory reasoning model in 1024-bit vectors
 
 ![TCOE logo](docs/assets/tcoe-logo.webp)
 
-Exploratory, unpublished work. Put here so anyone who finds it can use it if it is useful. No paper, no product, no support promised.
+<p align="center">
+  <a href="PAPER.md">Paper</a> ·
+  <a href="https://strangerwasp.github.io/tcoe-chip/infographic.html">Infographic</a> ·
+  <a href="https://strangerwasp.github.io/tcoe-chip/infografico.html">Infográfico</a> ·
+  <a href="#how-to-run">Quickstart</a> ·
+  <a href="#07--field-10-the-final-characterisation-v21-final">Field 10</a> ·
+  <a href="LICENSE">License</a>
+</p>
+
+Exploratory, unpublished work. Put here so anyone who finds it can use it if it is useful. No product, no support promised.
+
+> **TL;DR.** I characterized the tenth field of a binary hyperdimensional dialectic empirically. The same mechanism produces three distinct regimes depending on the attractor it receives; its perfect retention of shared bits is architectural, not specific to any operator; the Boolean union preserves more exclusive bits than majority composition but does not keep the lemma closer. Two of my own models were refuted; four overstatements were corrected after audit. Every number reproduces by running the attached script.
+
+> **Paper:** [Read PAPER.md](PAPER.md) — field 10 as a parameterized consolidation operator (v21, final, 743 lines, 7 tables, 3 figures). Every number reproducible by running `dry_tests/tcoe_fixed_anchor_dry_test.py`.
+
+> **Context:** the [`context/`](context/) folder holds the TCOE philosophical manuscript, for readers interested in the broader framework — it is background, not evidence, and nothing in the paper depends on it.
 
 > **Watch:** [Plato's Key — a single rotation aligns the senses to the cortex (10 s video)](https://strangerwasp.github.io/tcoe-chip/assets/platos-key.mp4)
 
@@ -14,7 +37,7 @@ A local, low-energy neuromorphic-inspired system — in the Terminator vs Skynet
 - **0.578** decision threshold (5σ above chance)
 - **10** dialectical fields in DecaNet
 - **160u** total energy of the main flow (8 cycles)
-- **A · B · C** — three characterised modes of field 10, investigation closed in v8
+- **A · B · C** — three characterised modes of field 10, investigation closed in v21 (see the [paper](PAPER.md))
 - **E1–E5 · B1–B6 · VETO 4/4** — emergence, benchmark and negation, all passing
 
 ## What this is
@@ -216,9 +239,17 @@ Base untouched. Decision: do not apply.
 - Silhouette v2 · T=4 wins 20/20 cases on root fidelity (3 seeds); T=8 × T=6 with margin ≥ 0.02: 0 cases → band 0.70–0.80 → T=8 not applied
 - Recognised fear · P0 (do not update) kept; P1b · partner hold-out → recognition zero, coverage 2/6 < 0.5; P2b · store the synthesis: hold-outs 0.770 / 0.745, no change; P3 · threat counter: cost 0u, but nothing reads it yet
 
-## 07 — Field 10: the final characterisation (v8)
+## 07 — Field 10: the final characterisation (v21, final)
 
-The empirical investigation of field 10 closed in v8, with an honest refutation in the middle. The central finding: field 10 is a consolidation operator parameterised by the anchor it receives — changing the anchor changes the mode, and each mode has its own signature, measured with variance and invariant to dimension D. Choosing the mode in production is a design decision (a trade-off), not a property of the mechanism.
+The empirical investigation of field 10 closed in v21, with honest refutations in the middle. The central finding: field 10 is a consolidation operator parameterised by the anchor it receives — changing the anchor changes the mode, and each mode has its own signature, measured with variance and invariant to dimension D. Choosing the mode in production is a design decision (a trade-off), not a property of the mechanism. Full account, with Tables 5–7 and Figures 1–3, in the [paper](PAPER.md).
+
+### What v9–v21 added after v8
+
+- **Operator map and functional specialization (v15–v19).** OR, AND, XOR and MAJ00 compared on retention, shared bits and lemma proximity. OR wins retention (in 0.664, memory 0.561) and shared bits (1.000); lemma proximity is operator-independent for OR/AND/MAJ00 (0.697–0.706) except XOR (0.547). The AND-consensus prediction is refuted: AND shared is 0.764, worst of the three non-XOR operators.
+- **The field-10 decomposition (v20–v21).** The shared-bit lock is field 10's architecture, not the OR operator's virtue: replacing field 10 by the window bundle alone drops OR shared retention 1.000 → 0.568. Either vote alone suffices to lock it — anchor-only 1.000, origin-only 1.000 — but neither gives 0.568. For MAJ00 the origin vote is the stronger lock (1.000 vs 0.786 anchor-only). Anchor-only trades input tracking for memory (+0.439 retention-memory, −0.203 input proximity).
+- **Paired proximity (v20–v21).** Lemma proximity tested as practically equivalent within ±0.02 (OR−AND −0.009 ± 0.003); OR keeps a demonstrated input-proximity advantage over AND (+0.030 ± 0.003). Per-cell, AND wins 9/24 cells on lemma proximity, all at low/negative correlation. The fourth lemma (THREAT) replicates the pattern.
+- **Adaptive composition closed as a wash (v20–v21).** ADAPT ≈ MAJ00; ADAPT-SIG (reacting to the current input) beats ADAPT but not isolated OR. Reported as a negative result.
+- **Corrections recorded, not erased.** v19's field-0 attribution of the lock was wrong (the lock is field 10); the MAJ00-vs-AND "advantage" was downgraded to evidence at the limit of practical relevance (−0.018 on a ±0.02 margin).
 
 ### Table 1 — the three modes and their signatures
 
@@ -276,19 +307,21 @@ The error was structural: the model assumed noise acting once, in one vote of 3.
 
 Confounding corrections documented along the series: v3 (independent seeds per D in scaling), v5/v6 (0.905 × 0.889 was draw variation, not correlation — report 0.90 ± 0.01), v7 (the disagreement model only held as a local approximation at 15%; at 30% it already broke), v8 (the measured real fraction refutes the model for good). No earlier empirical result changes with the refutation — what falls is the explanation, not the measurements.
 
-### The next step is writing — the paper structure
+### The paper is written — [PAPER.md](PAPER.md)
 
-There is no next test that would change the result: new points on the curve (22.5%, 60%) would refine the shape of the saturation, but the shape is not the claim. The claim — A saturates, C does not, and the ratio varies — is established with 4 points. The structure proposed by the final comment, with what is already measured:
+There is no next test that would change the result: new points on the curve (22.5%, 60%) would refine the shape of the saturation, but the shape is not the claim. The claim — A saturates, C does not, and the ratio varies — is established with 4 points. The paper follows the 8-section structure below, reorganized by argument (not chronology) in the v21 revision, with an abstract rewritten around the vote-redundancy finding, three matplotlib figures generated from the exact table numbers (`paper/figures/make_figures.py`), and an Implications subsection for HDC builders:
 
 | Section | Content |
 |---|---|
-| 1 · Abstract | Field 10 as an anchor-parameterised operator, with three modes; empirical characterisation with D-invariant signatures; contraction under state and input; noise asymmetry. |
-| 2 · Introduction | Consolidation × composition; why the anchor choice is design, not destiny. |
-| 3 · Method | The base chip; field 10 with Invariant/Variant synthesis; the three modes A/B/C. |
-| 4 · Results | Table 1 (mode signatures, with sd) · Table 2 (state × input contraction, with the origin/anchor decomposition) · Table 3 (4-point noise curve) · Table 4 (multi-seed D-scaling). |
-| 5 · Refuted models | The disagreement fraction (v8) and the spread ∝ 1/√D (v4), as findings — not as hidden failures. |
-| 6 · Discussion | Perseverance × composition as a trade-off choice; what is missing (encoder, production). |
-| 7 · Limitations | Closed vocabulary; hand-built text encoder; mode B not yet implemented in production. |
+| Abstract | Field 10 as an anchor-parameterised operator, with three modes; empirical characterisation with D-invariant signatures; contraction under state and input; noise asymmetry. |
+| 1 · Introduction | Consolidation × composition; why the anchor choice is design, not destiny. |
+| 2 · Method | The base chip; field 10 with Invariant/Variant synthesis; the three modes A/B/C. |
+| 3 · Results | Table 1 (mode signatures, with sd) · Table 2 (state × input contraction, with the origin/anchor decomposition) · Table 3 (4-point noise curve) · Table 4 (multi-seed D-scaling) · Tables 5–7 (operator map, field-10 decomposition, paired proximity). |
+| 4 · Refuted models | The disagreement fraction (v8) and the spread ∝ 1/√D (v4), as findings — not as hidden failures. |
+| 5 · Discussion | Perseverance × composition as a trade-off choice; what is missing (encoder, production). |
+| 6 · Limitations | Closed vocabulary; hand-built text encoder; mode B not yet implemented in production. |
+| 7 · Reproducibility | Files, commands, and the figure-generation script. |
+| 8 · References | Mário Ferreira dos Santos, Langer, Tsallis, QT45, and the audit trail. |
 
 ## 08 — Open diagnostics and next step
 
@@ -296,9 +329,9 @@ There is no next test that would change the result: new points on the curve (22.
 - **Next step — roots with shared offsets.** The C3/C4 test showed the condition: for the key to align the whole map, vision, audio and cortex need to be born with the same offset geometry. That redefines how roots are generated — without touching DecaNet, SIDIS or the limbic evaluator, which already worked on the rotated vectors.
 - **Sector expansion — new senses, same base.** The thermal sensor already passed the dry test — 25°C to 80°C gradient, with heat becoming THREAT — and is the next to become a compartment, with its own key; touch comes after. The open question is whether the chip learns each key alone from the anchor pair, without a hand-set key.
 - **Design decision — mode B in production.** The characterisation has been solid for several versions: lemma perseverance, contractive under state (1.000) and under input (0.929), D-invariant, stable across streams. Promoting repeatedly recognised syntheses to a `LEMMA_CORE[name]` would implement what the dry test already proved. What is missing is the decision, not the evidence — which is why the paper lists it as a limitation while it is not applied.
-- **Next step — writing the paper.** With v8, the empirical investigation of field 10 is complete: three characterised modes, contraction in two dimensions, quantified noise asymmetry, source decomposition, statistical D-independence, and two honestly refuted models. The 7-section structure and the four results tables are mapped in section 07 — the work now is writing.
+- **Paper written (v21).** The empirical investigation of field 10 is complete and consolidated in [PAPER.md](PAPER.md): three characterised modes, contraction in two dimensions, quantified noise asymmetry, source decomposition, statistical D-independence, operator map, field-10 decomposition with paired proximity, a fourth-lemma replication, and two honestly refuted models. Next steps are publishing, not measuring: push to GitHub, post on HN, then the old-phone video demo.
 
-Sister applications of the same theory: DecaNet (medical diagnosis, synthetic data) · HSDM (structural-demographic modelling with SIDIS). Numbers on this page: measurements from tests E1–E5, B1–B6, silhouette, compartments, thermal, emotional regulator, negation VETO and dry tests v2 (silhouette T and fear in a recognised episode) and the field-10 anchor characterisation in dry tests v3–v8 (modes A/B/C, contraction under state and input, noise decomposition, 4-point noise curve and the refuted disagreement model), run on `tcoe_chip_en.py` and on dry tests with the base intact.
+Sister applications of the same theory: DecaNet (medical diagnosis, synthetic data) · HSDM (structural-demographic modelling with SIDIS). Numbers on this page: measurements from tests E1–E5, B1–B6, silhouette, compartments, thermal, emotional regulator, negation VETO and dry tests v2 (silhouette T and fear in a recognised episode) and the field-10 anchor characterisation in dry tests v3–v21 (modes A/B/C, contraction under state and input, noise decomposition, 4-point noise curve, the refuted disagreement model, the operator map, the field-10 decomposition and paired proximity), run on `tcoe_chip_en.py` and on dry tests with the base intact.
 
 ## License
 
