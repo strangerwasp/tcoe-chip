@@ -29,6 +29,8 @@ Exploratory, unpublished work. Put here so anyone who finds it can use it if it 
 
 > **Watch:** [Plato's Key — a single rotation aligns the senses to the cortex (10 s video)](https://strangerwasp.github.io/tcoe-chip/assets/platos-key.mp4)
 
+> **Watch the explainer:** [The TCOE chip, explained in 2:50 — the ten fields as the system's discernment, with field 10 emphasised](https://strangerwasp.github.io/tcoe-chip/assets/tcoe-explainer.mp4)
+
 > **Interactive infographic:** [Open the infographic in English](https://strangerwasp.github.io/tcoe-chip/infographic.html) — the whole system in one visual map, with the results, the refuted models, the tests that were decided not to apply, and an interactive maturation-T calculator. Portuguese version: [Abrir o infográfico em português](https://strangerwasp.github.io/tcoe-chip/infografico.html). The sections below carry the same content in text form.
 
 A local, low-energy neuromorphic-inspired system — in the Terminator vs Skynet sense: instead of a giant central model, a compact system that learns like an animal, through symbolic logic, binary hypervectors of 1024 bits, and a ten-field dialectic.
